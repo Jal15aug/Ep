@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Energy Physics — Unit 2: Conventional &amp; Nuclear Energy</title>
+
+<!-- ===================== MathJax ===================== -->
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\(', '\\)']],
+    displayMath: [['\\[', '\\]']],
+    processEscapes: true,
+    tags: 'none'
+  },
+  svg: { fontCache: 'global' },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+  }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+<style>
+/* ===================== Theme tokens ===================== */
+:root{
+  --bg:#eef2f9;
+  --bg-grad-1:#e6ecff;
+  --bg-grad-2:#eef7ff;
+  --surface:#ffffff;
+  --surface-2:#f7f9fd;
+  --surface-3:#eef2fa;
+  --text:#0f172a;
+  --text-soft:#334155;
+  --muted:#64748b;
+  --border:#e2e8f0;
+  --border-strong:#cbd5e1;
+  --brand:#4f46e5;
+  --brand-2:#0ea5e9;
+  --brand-soft:#eef2ff;
+  --ok:#047857;
+  --ok-bg:#ecfdf5;
+  --ok-border:#a7f3d0;
+  --warn:#b45309;
+  --warn-bg:#fffbeb;
+  --warn-border:#fde68a;
+  --shadow-sm:0 1px 2px rgba(15,23,42,.06), 0 1px 3px rgba(15,23,42,.08);
+  --shadow:0 4px 16px rgba(15,23,42,.07), 0 12px 32px rgba(15,23,42,.06);
+  --shadow-lg:0 12px 40px rgba(15,23,42,.12);
+  --radius:16px;
+  --radius-sm:10px;
+  --math-bg:linear-gradient(180deg,#fbfcff 0%,#f2f6ff 100%);
+  --math-border:#dbe3f4;
+  --sidebar-w:302px;
+  --header-h:74px;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+}
+
+[data-theme="dark"]{
+  --bg:#080d1a;
+  --bg-grad-1:#0b1428;
+  --bg-grad-2:#0a1020;
+  --surface:#101a2e;
+  --surface-2:#0d1626;
+  --surface-3:#16223a;
+  --text:#e8eefb;
+  --text-soft:#c3cfe4;
+  --muted:#8fa2c0;
+  --border:#1e2b45;
+  --border-strong:#2a3a58;
+  --brand:#8b8bff;
+  --brand-2:#38bdf8;
+  --brand-soft:#1a2242;
+  --ok:#34d399;
+  --ok-bg:#08251c;
+  --ok-border:#115e46;
+  --warn:#fbbf24;
+  --warn-bg:#2a1f06;
+  --warn-border:#6b4a08;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.4);
+  --shadow:0 4px 16px rgba(0,0,0,.45), 0 12px 32px rgba(0,0,0,.35);
+  --shadow-lg:0 12px 40px rgba(0,0,0,.6);
+  --math-bg:linear-gradient(180deg,#111c31 0%,#0d1626 100%);
+  --math-border:#22314f;
+}
+
+/* ===================== Base ===================== */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + 18px)}
+body{
+  margin:0;
+  font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  background:
+    radial-gradient(1200px 600px at 12% -10%, var(--bg-grad-1), transparent 60%),
+    radial-gradient(1000px 600px at 95% 0%, var(--bg-grad-2), transparent 55%),
+    var(--bg);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  line-height:1.62;
+  transition:background .35s ease, color .35s ease;
+  min-height:100vh;
+}
+
+/* ===================== Top bar ===================== */
+.topbar{
+  position:sticky;top:0;z-index:60;
+  background:color-mix(in srgb, var(--surface) 82%, transparent);
+  backdrop-filter:saturate(180%) blur(14px);
+  -webkit-backdrop-filter:saturate(180%) blur(14px);
+  border-bottom:1px solid var(--border);
+}
+.progress{
+  position:absolute;left:0;top:0;height:3px;width:0%;
+  background:linear-gradient(90deg,var(--brand),var(--brand-2));
+  transition:width .1s linear;
+  border-radius:0 3px 3px 0;
+}
+.topbar-inner{
+  max-width:1560px;margin:0 auto;padding:10px 22px;
+  display:flex;align-items:center;gap:18px;min-height:var(--header-h);
+}
+.brand{display:flex;align-items:center;gap:13px;min-width:0}
+.logo{
+  width:42px;height:42px;border-radius:12px;flex:none;
+  display:grid;place-items:center;font-weight:800;font-size:19px;color:#fff;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));
+  box-shadow:0 6px 18px rgba(79,70,229,.35);
+  letter-spacing:-.5px;
+}
+.brand h1{
+  margin:0;font-size:16.5px;font-weight:700;letter-spacing:-.25px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.brand p{margin:0;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tools{display:flex;align-items:center;gap:9px;margin-left:auto}
+.search-wrap{position:relative;display:flex;align-items:center}
+.search-icon{position:absolute;left:11px;font-size:13px;opacity:.55;pointer-events:none}
+#search{
+  width:280px;padding:10px 12px 10px 34px;font-size:13.5px;
+  border-radius:11px;border:1px solid var(--border);
+  background:var(--surface-2);color:var(--text);
+  outline:none;transition:.2s;
+  font-family:inherit;
+}
+#search:focus{
+  border-color:var(--brand);
+  box-shadow:0 0 0 4px color-mix(in srgb,var(--brand) 16%, transparent);
+  background:var(--surface);
+}
+.icon-btn{
+  width:40px;height:40px;border-radius:11px;flex:none;cursor:pointer;
+  border:1px solid var(--border);background:var(--surface-2);color:var(--text);
+  font-size:16px;display:grid;place-items:center;transition:.18s;
+}
+.icon-btn:hover{border-color:var(--brand);color:var(--brand);transform:translateY(-1px);box-shadow:var(--shadow-sm)}
+.icon-btn:active{transform:translateY(0) scale(.96)}
+.menu-btn{display:none}
+
+/* ===================== Layout ===================== */
+.layout{
+  max-width:1560px;margin:0 auto;padding:26px 22px 110px;
+  display:grid;grid-template-columns:var(--sidebar-w) minmax(0,1fr);gap:30px;
+  align-items:start;
+}
+
+/* ===================== Sidebar ===================== */
+.sidebar{position:sticky;top:calc(var(--header-h) + 26px);max-height:calc(100vh - var(--header-h) - 46px)}
+.sidebar-inner{
+  max-height:inherit;overflow:auto;padding:16px 12px 16px 16px;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);box-shadow:var(--shadow-sm);
+  scrollbar-width:thin;
+}
+.sidebar-inner::-webkit-scrollbar{width:8px}
+.sidebar-inner::-webkit-scrollbar-thumb{background:var(--border-strong);border-radius:8px}
+.side-head{
+  display:flex;align-items:center;justify-content:space-between;
+  font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--muted);padding:2px 8px 12px;
+}
+.count{
+  background:var(--brand-soft);color:var(--brand);border-radius:99px;
+  padding:2px 9px;font-size:11px;letter-spacing:0;font-weight:800;
+}
+.toc-group{
+  font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--muted);padding:16px 8px 7px;margin-top:4px;
+  border-top:1px dashed var(--border);
+}
+.toc-group:first-child{border-top:0;margin-top:0;padding-top:4px}
+.toc-link{
+  display:flex;gap:10px;align-items:flex-start;
+  padding:7px 10px;border-radius:9px;text-decoration:none;
+  color:var(--text-soft);font-size:13px;line-height:1.4;
+  border-left:2.5px solid transparent;transition:.15s;
+}
+.toc-link:hover{background:var(--surface-3);color:var(--brand)}
+.toc-link.active{
+  background:var(--brand-soft);color:var(--brand);
+  border-left-color:var(--brand);font-weight:650;
+}
+.toc-num{
+  flex:none;min-width:20px;height:20px;border-radius:6px;
+  background:var(--surface-3);color:var(--muted);
+  font-size:10.5px;font-weight:800;display:grid;place-items:center;
+  font-family:var(--mono);margin-top:1px;
+}
+.toc-link.active .toc-num{background:var(--brand);color:#fff}
+
+/* ===================== Content ===================== */
+main{min-width:0}
+.hero{
+  background:linear-gradient(135deg,color-mix(in srgb,var(--brand) 92%, #000 8%), var(--brand-2));
+  color:#fff;border-radius:var(--radius);padding:26px 30px;margin-bottom:26px;
+  box-shadow:var(--shadow-lg);position:relative;overflow:hidden;
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px);
+  background-size:26px 26px;
+  mask-image:radial-gradient(circle at 80% 0%, #000, transparent 70%);
+  pointer-events:none;
+}
+.hero h2{margin:0 0 6px;font-size:22px;letter-spacing:-.4px;position:relative}
+.hero p{margin:0;font-size:13.5px;opacity:.9;position:relative;max-width:70ch}
+.hero .pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;position:relative}
+.pill{
+  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);
+  padding:4px 11px;border-radius:99px;font-size:11.5px;font-weight:600;
+  backdrop-filter:blur(4px);
+}
+
+.group{margin-bottom:34px}
+.group-title{
+  display:flex;align-items:center;gap:12px;
+  font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);margin:0 0 16px;padding-bottom:10px;
+  border-bottom:1px solid var(--border);
+}
+.group-title::before{
+  content:"";width:5px;height:20px;border-radius:3px;
+  background:linear-gradient(180deg,var(--brand),var(--brand-2));
+}
+
+/* ===================== Cards ===================== */
+.card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);margin-bottom:16px;
+  box-shadow:var(--shadow-sm);overflow:hidden;
+  transition:box-shadow .25s, border-color .25s, transform .25s;
+  scroll-margin-top:calc(var(--header-h) + 20px);
+}
+.card:hover{box-shadow:var(--shadow);border-color:var(--border-strong)}
+
+.card-head{
+  display:flex;align-items:center;gap:14px;width:100%;
+  padding:16px 20px;background:none;border:0;cursor:pointer;
+  font-family:inherit;color:inherit;text-align:left;transition:background .18s;
+}
+.card-head:hover{background:var(--surface-2)}
+.num{
+  flex:none;width:32px;height:32px;border-radius:10px;
+  display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));
+  color:#fff;font-weight:800;font-size:13.5px;font-family:var(--mono);
+  box-shadow:0 3px 10px color-mix(in srgb,var(--brand) 34%, transparent);
+}
+.title{font-weight:650;font-size:15px;letter-spacing:-.15px;flex:1;min-width:0}
+.chev{
+  flex:none;color:var(--muted);font-size:13px;transition:transform .28s ease;
+}
+.card.collapsed .chev{transform:rotate(-90deg)}
+
+.card-body{
+  padding:2px 22px 22px 22px;
+  border-top:1px solid var(--border);
+  animation:slideDown .3s ease;
+}
+@keyframes slideDown{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.card.collapsed .card-body{display:none}
+
+.label{
+  display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);
+  padding:14px 0 8px;
+}
+
+.question{
+  font-weight:700;
+  color:var(--text);
+  font-size:15px;
+  letter-spacing:-.1px;
+  margin:10px 0 4px;
+}
+
+/* ===================== Math boxes ===================== */
+.mathbox{
+  position:relative;
+  background:var(--math-bg);
+  border:1px solid var(--math-border);
+  border-radius:var(--radius-sm);
+  padding:16px 20px;
+  margin:12px 0 16px;
+  overflow-x:auto;
+  overflow-y:hidden;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6), 0 1px 2px rgba(15,23,42,.04);
+  transition:border-color .2s, box-shadow .2s;
+  text-align:center;
+  scrollbar-width:thin;
+}
+[data-theme="dark"] .mathbox{box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+.mathbox:hover{
+  border-color:color-mix(in srgb,var(--brand) 45%, var(--math-border));
+  box-shadow:0 6px 20px color-mix(in srgb,var(--brand) 14%, transparent);
+}
+.mathbox::-webkit-scrollbar{height:7px}
+.mathbox::-webkit-scrollbar-thumb{background:var(--border-strong);border-radius:8px}
+.mathbox mjx-container[jax="SVG"]{margin:0 !important}
+.mathbox mjx-container[jax="SVG"] > svg{max-width:100%;height:auto}
+
+/* ===================== Steps ===================== */
+.steps{list-style:none;margin:6px 0 16px;padding:0;counter-reset:step}
+.steps li{
+  position:relative;padding:9px 0 9px 40px;counter-increment:step;
+  font-size:14.3px;color:var(--text-soft);
+  border-bottom:1px dashed color-mix(in srgb,var(--border) 80%, transparent);
+}
+.steps li:last-child{border-bottom:0}
+.steps li::before{
+  content:counter(step);
+  position:absolute;left:0;top:10px;
+  width:24px;height:24px;border-radius:8px;
+  background:var(--brand-soft);color:var(--brand);
+  font-size:11.5px;font-weight:800;font-family:var(--mono);
+  display:grid;place-items:center;
+  border:1px solid color-mix(in srgb,var(--brand) 22%, transparent);
+}
+.steps li .mathbox{margin:10px 0 6px;text-align:left}
+
+/* ===================== Method panel ===================== */
+.method{
+  margin:18px 0 8px;
+  padding:14px 16px 10px;
+  border:1px solid color-mix(in srgb,var(--brand) 32%, var(--border));
+  border-radius:var(--radius-sm);
+  background:linear-gradient(180deg, color-mix(in srgb,var(--brand) 7%, var(--surface)) 0%, var(--surface) 100%);
+  break-inside:avoid;
+}
+.method-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.method-tag{
+  font-size:9.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+  color:#fff;background:linear-gradient(135deg,var(--brand),var(--brand-2));
+  padding:3px 9px;border-radius:6px;line-height:1.5;
+  box-shadow:0 3px 8px color-mix(in srgb,var(--brand) 28%, transparent);
+}
+.method-title{font-size:13px;font-weight:750;color:var(--brand);letter-spacing:-.1px}
+.method .lead{font-size:13.4px;color:var(--text-soft);margin:0 0 10px}
+.msteps{list-style:none;margin:0;padding:0;counter-reset:ms}
+.msteps>li{
+  position:relative;padding:9px 0 6px 34px;counter-increment:ms;
+  font-size:13.6px;color:var(--text-soft);
+  border-bottom:1px dashed color-mix(in srgb,var(--border) 85%, transparent);
+}
+.msteps>li:last-child{border-bottom:0}
+.msteps>li::before{
+  content:counter(ms);
+  position:absolute;left:0;top:11px;width:23px;height:23px;border-radius:7px;
+  background:var(--surface);color:var(--brand);
+  border:1px solid color-mix(in srgb,var(--brand) 30%, transparent);
+  font-family:var(--mono);font-size:11px;font-weight:800;display:grid;place-items:center;
+}
+.msteps .op{
+  display:inline-block;font-family:var(--mono);font-size:12px;font-weight:600;
+  background:var(--brand-soft);color:var(--brand);
+  border:1px solid color-mix(in srgb,var(--brand) 26%, transparent);
+  padding:2px 9px;border-radius:6px;margin-bottom:2px;
+}
+.msteps .why{display:block;font-size:12.8px;color:var(--muted);margin:2px 0 0}
+.msteps .mathbox{margin:8px 0 6px;padding:10px 12px;text-align:left}
+.msteps .mathbox:hover{box-shadow:none}
+.method .concl{
+  font-size:13.2px;color:var(--text-soft);margin:8px 0 8px;
+  padding:8px 12px;border-radius:8px;background:var(--surface-3);
+}
+.method .concl b{color:var(--brand)}
+
+/* ===================== Answer / Note ===================== */
+.answer{
+  border:1px solid var(--ok-border);
+  background:var(--ok-bg);
+  border-radius:var(--radius-sm);
+  padding:14px 18px;margin:16px 0 4px;
+  border-left:4px solid var(--ok);
+}
+.answer-tag{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:10.5px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--ok);margin-bottom:6px;
+}
+.answer-tag::before{content:"✓";font-size:12px}
+.answer .mathbox{
+  background:transparent;border:0;box-shadow:none;padding:6px 0;margin:0;
+  text-align:left;
+}
+.answer .mathbox:hover{box-shadow:none;border:0}
+.answer p{margin:4px 0;font-size:14.3px;color:var(--text-soft)}
+
+.note{
+  border:1px solid var(--warn-border);
+  background:var(--warn-bg);
+  border-left:4px solid var(--warn);
+  border-radius:var(--radius-sm);
+  padding:12px 16px;margin:14px 0;font-size:13.8px;color:var(--text-soft);
+}
+.note strong{color:var(--warn)}
+
+/* ===================== Table ===================== */
+.table-wrap { overflow-x: auto; margin: 14px 0; border-radius: var(--radius-sm); border: 1px solid var(--border); }
+table { width: 100%; border-collapse: collapse; font-size: 14px; text-align: left; }
+th { background: var(--surface-3); padding: 12px 14px; font-weight: 700; color: var(--text); border-bottom: 2px solid var(--border); }
+td { padding: 12px 14px; border-bottom: 1px solid var(--border); color: var(--text-soft); }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: var(--surface-2); }
+
+/* ===================== Footer / misc ===================== */
+.to-top{
+  position:fixed;right:26px;bottom:26px;width:48px;height:48px;
+  border-radius:14px;border:1px solid var(--border);
+  background:var(--surface);color:var(--brand);font-size:19px;cursor:pointer;
+  display:grid;place-items:center;box-shadow:var(--shadow);
+  opacity:0;pointer-events:none;transform:translateY(14px);transition:.3s;z-index:55;
+}
+.to-top.show{opacity:1;pointer-events:auto;transform:none}
+.to-top:hover{background:var(--brand);color:#fff;border-color:var(--brand)}
+
+footer{
+  max-width:1560px;margin:0 auto;padding:0 22px 60px;
+  color:var(--muted);font-size:12.5px;text-align:center;
+}
+
+/* ===================== Mobile ===================== */
+@media (max-width:1080px){
+  .layout{grid-template-columns:1fr;padding:20px 16px 100px}
+  .sidebar{
+    position:fixed;top:0;left:0;bottom:0;width:min(320px,86vw);max-height:none;
+    z-index:70;transform:translateX(-104%);transition:transform .3s cubic-bezier(.4,0,.2,1);
+    padding:14px;
+  }
+  .sidebar.open{transform:none}
+  .sidebar-inner{max-height:100%;box-shadow:var(--shadow-lg)}
+  .menu-btn{display:grid}
+  .backdrop{
+    position:fixed;inset:0;background:rgba(2,6,23,.5);z-index:65;
+    opacity:0;pointer-events:none;transition:.3s;backdrop-filter:blur(2px);
+  }
+  .backdrop.show{opacity:1;pointer-events:auto}
+  .brand h1{font-size:14.5px}
+  .brand p{display:none}
+  #search{width:150px}
+  .topbar-inner{padding:9px 14px;gap:10px}
+}
+@media (max-width:720px){
+  .search-wrap{display:none}
+  .card-head{padding:14px 15px;gap:11px}
+  .card-body{padding:2px 15px 18px}
+  .hero{padding:20px 18px}
+  .hero h2{font-size:18px}
+  .mathbox{padding:12px 12px;font-size:92%}
+  .method{padding:12px 12px 8px}
+  .msteps>li{padding-left:30px}
+  .to-top{right:16px;bottom:16px;width:44px;height:44px}
+}
+@media print{
+  .topbar,.sidebar,.to-top,.backdrop,.tools,.chev{display:none !important}
+  body{background:#fff;color:#000}
+  .layout{display:block;padding:0;max-width:none}
+  .card{break-inside:avoid;box-shadow:none;border:1px solid #ccc;margin-bottom:10px}
+  .card.collapsed .card-body{display:block !important}
+  .hero{background:#fff;color:#000;border:1px solid #ccc;box-shadow:none}
+  .hero::after{display:none}
+  .mathbox{background:#fff;border:1px solid #ddd}
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <div class="progress" id="progress"></div>
+  <div class="topbar-inner">
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open contents">☰</button>
+    <div class="brand">
+      <div class="logo">⚡</div>
+      <div>
+        <h1>Energy Physics — Unit 2</h1>
+        <p>Conventional Energy Sources &amp; Nuclear Energy · Complete Notes</p>
+      </div>
+    </div>
+    <div class="tools">
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input id="search" type="search" placeholder="Search notes…  ( / )" autocomplete="off" spellcheck="false">
+      </div>
+      <button class="icon-btn" id="themeBtn" title="Toggle dark / light" aria-label="Toggle theme">🌙</button>
+      <button class="icon-btn" id="expandBtn" title="Collapse all" aria-label="Expand or collapse all">⤢</button>
+      <button class="icon-btn" id="printBtn" title="Print / save as PDF" aria-label="Print">🖨</button>
+    </div>
+  </div>
+</header>
+
+<div class="backdrop" id="backdrop"></div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-inner">
+      <div class="side-head">
+        <span>Contents</span>
+        <span class="count" id="count">10</span>
+      </div>
+      <nav id="toc"></nav>
+    </div>
+  </aside>
+
+  <main id="main">
+    <section class="hero">
+      <h2>Unit 2: Conventional &amp; Nuclear Energy</h2>
+      <p>Short, clear, exam-oriented notes covering fossil fuels, combustion, thermodynamics, environmental impacts, nuclear fission/fusion, reactors (PWR, BWR, FBR), criticality, and radioactive waste management.</p>
+      <div class="pills">
+        <span class="pill">Based on provided PDF</span>
+        <span class="pill">Comparison Tables</span>
+        <span class="pill">Exam Question Bank</span>
+      </div>
+    </section>
+
+    <div class="no-results" id="noResults">No notes match your search.</div>
+
+    <section class="group" data-group-name="Unit 2 Notes">
+
+      <!-- ============ TOPIC 1 ============ -->
+      <article class="card" id="t1">
+        <button class="card-head" aria-expanded="true">
+          <span class="num">1</span>
+          <span class="title">Conventional Energy Sources and Fossil Fuels</span>
+          <span class="chev">▾</span>
+        </button>
+        <div class="card-body">
+          <p class="question">Conventional energy sources are traditional sources used widely for energy production. The major fossil fuels are coal, petroleum (oil), and natural gas.</p>
+          
+          <p>Fossil fuels formed from the remains of ancient plants and organisms buried for millions of years under heat and pressure.</p>
+
+          <span class="label">Main Types of Fossil Fuels</span>
+          <ul class="steps">
+            <li><strong>Coal:</strong> Solid fuel, mainly carbon; used in thermal power plants and industries.</li>
+            <li><strong>Petroleum / Crude Oil:</strong> Liquid mixture of hydrocarbons; refined into petrol, diesel, kerosene and other products.</li>
+            <li><strong>Natural Gas:</strong> Gaseous fuel, mainly methane; used for heating, cooking, electricity and industry.</li>
+          </ul>
+
+          <div class="method">
+            <div class="method-head">
+              <span class="method-tag">Key Concept</span>
+              <span class="method-title">Coal Rank Sequence</span>
+            </div>
+            <p class="lead">As heat, pressure, and time increase, the carbon content and heating value of coal increase.</p>
+            <div class="mathbox">
+              \[ \text{Peat} \longrightarrow \text{Lignite} \longrightarrow \text{Bituminous} \longrightarrow \text{Anthracite} \]
+            </div>
+            <ul class="msteps">
+              <li><span class="op">Peat</span> <span class="why">Partly decayed plants (lowest carbon).</span></li>
+              <li><span class="op">Lignite</span> <span class="why">Brown coal.</span></li>
+              <li><span class="op">Bituminous</span> <span class="why">Higher carbon content, widely used.</span></li>
+              <li><span class="op">Anthracite</span> <span class="why">Hard, high carbon, highest energy density.</span></li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- ============ TOPIC 2 ============ -->
+      <article class="card" id="t2">
+        <button class="card-head" aria-expanded="true">
+          <span class="num">2</span>
+          <span class="title">Extraction, Combustion and Energy Conversion</span>
+          <span class="chev">▾</span>
+        </button>
+        <div class="card-body">
+          <span class="label">Extraction Methods</span>
+          <ul class="steps">
+            <li><strong>Coal:</strong> Surface mining is used for deposits near the surface; underground mining is used for deeper seams.</li>
+            <li><strong>Oil:</strong> Wells are drilled into reservoirs; natural reservoir pressure or pumps bring oil to the surface.</li>
+            <li><strong>Natural Gas:</strong> Wells are drilled into gas-bearing formations. Some shale gas extraction uses hydraulic fracturing (fracking).</li>
+          </ul>
+
+          <span class="label">Combustion and Power Generation</span>
+          <p>Combustion is a chemical reaction between a fuel and oxygen that releases heat. In a thermal power plant, fuel heat produces steam; steam turns a turbine, and the turbine drives a generator to produce electricity.</p>
+
+          <div class="method">
+            <div class="method-head">
+              <span class="method-tag">Energy Flow</span>
+              <span class="method-title">Thermal Power Plant Steps</span>
+            </div>
+            <ol class="msteps">
+              <li><span class="op">Fuel</span> <span class="why">Coal / oil / gas is burned.</span></li>
+              <li><span class="op">Boiler</span> <span class="why">Heat water into high-pressure steam.</span></li>
+              <li><span class="op">Turbine</span> <span class="why">Steam spins the blades.</span></li>
+              <li><span class="op">Generator</span> <span class="why">Mechanical rotation produces electricity.</span></li>
+              <li><span class="op">Condenser + Cooling</span> <span class="why">Steam cools back to water and is reused.</span></li>
+            </ol>
+            <div class="concl"><b>Energy Conversion:</b> Chemical energy (fuel) → Thermal energy → Mechanical energy (turbine) → Electrical energy (generator).</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ============ TOPIC 3 ============ -->
+      <article class="card" id="t3">
+        <button class="card-head" aria-expanded="true">
+          <span class="num">3</span>
+          <span class="title">Energy Values, Efficiency and Thermodynamics</span>
+          <span class="chev">▾</span>
+        </button>
+        <div class="card-body">
+          <span class="label">Approximate Energy Contents</span>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Fuel / Quantity</th><th>Approximate Energy Content</th></tr></thead>
+              <tbody>
+                <tr><td>Coal</td><td>24–35 MJ/kg</td></tr>
+                <tr><td>Crude oil</td><td>42–47 MJ/kg</td></tr>
+                <tr><td>Natural gas</td><td>35–40 MJ/m³</td></tr>
+                <tr><td>Energy unit</td><td>1 BTU = 1055 J</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <span class="label">Approximate Power Plant Efficiency</span>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Plant Type</th><th>Typical Efficiency</th></tr></thead>
+              <tbody>
+                <tr><td>Coal-fired plant</td><td>33–40%</td></tr>
+                <tr><td>Oil-fired plant</td><td>35–42%</td></tr>
+                <tr><td>Natural gas combined-cycle plant</td><td>50–60%</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="mathbox">
+            \[ \text{Efficiency (\%)} = \left( \frac{\text{Useful energy output}}{\text{Energy input}} \right) \times 100 \]
+          </div>
+
+          <span class="label">Thermodynamics: Enthalpy</span>
+          <p>Enthalpy is a thermodynamic property that represents the energy content of a system under pressure.</p>
+          <div class="mathbox">
+            \[ H = U + PV \]
+          </div>
+          <p>Where: \(H\) = enthalpy, \(U\) = internal energy, \(P\) = pressure, \(V\) = volume.</p>
+        </div>
+      </article>
+
+      <!-- ============ TOPIC 4 ============ -->
+      <article class="card" id="t4">
+        <button class="card-head" aria-expanded="true">
+          <span class="num">4</span>
+          <span class="title">Environmental Impacts and Control Measures</span>
+          <span class="chev">▾</span>
+        </button>
+        <div class="card-body">
+          <span class="label">Environmental Impacts</span>
+          <ul class="steps">
+            <li><strong>Air Pollution:</strong> Burning fossil fuels releases particulate matter and gases such as sulfur oxides (SO₂) and nitrogen oxides (NOₓ).</li>
+            <li><strong>Global Warming:</strong> Carbon dioxide (CO₂) from combustion increases the greenhouse effect.</li>
+            <li><strong>Acid Rain:</strong> SO₂ and NOₓ react in the atmosphere to form acids that harm ecosystems and buildings.</li>
+            <li><strong>Health Hazards:</strong> Polluted air can worsen respiratory and cardiovascular problems.</li>
+            <li><strong>Ash and Solid Waste:</strong> Coal combustion produces ash that must be managed safely.</li>
+            <li><strong>Water Pollution:</strong> Mining, drilling, spills, and heated discharge water can affect water bodies.</li>
+            <li><strong>Resource Depletion:</strong> Fossil fuels are finite and take millions of years to form.</li>
+          </ul>
+
+          <span class="label">Ways to Reduce Impacts</span>
+          <ul class="steps">
+            <li>Improve plant efficiency and conserve energy.</li>
+            <li>Use pollution-control equipment such as filters, scrubbers, and suitable emission-control systems.</li>
+            <li>Prevent leaks and spills; treat wastewater and manage ash safely.</li>
+            <li>Increase the use of renewable energy and cleaner technologies.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- ============ TOPIC 5 ============ -->
+      <article class="card" id="t5">
+        <button class="card-head" aria-expanded="true">
+          <span class="num">5</span>
+          <span class="title">Nuclear Energy: Binding Energy, Fission &amp; Fusion</span>
+          <span class="chev">▾</span>
+        </button>
+        <div class="card-body">
+          <p class="question">Nuclear energy is associated with the nucleus of an atom. A small amount of mass can be converted into a large amount of energy.</p>
+
+          <span class="label">Mass-Energy Equivalence</span>
+          <div class="mathbox">
+            \[ E = \Delta mc^2 \]
+          </div>
+          <p>Where \(E\) = energy released, \(\Delta m\) = mass defect (mass converted), \(c\) = speed of light in vacuum.</p>
+
+          <span class="label">Binding Energy</span>
+          <p>Binding energy is the energy required to separate a nucleus completely into its individual protons and neutrons. Greater binding energy per nucleon generally indicates a more tightly bound nucleus.</p>
+
+          <span class="label">Nuclear Fission</span>
+          <p>Fission is the splitting of a heavy nucleus (for example, uranium-235) into smaller nuclei after absorbing a neutron. It releases energy and additional neutrons, which may sustain a chain reaction.</p>
+          <ul class="steps">
+            <li><strong>Process:</strong> A neutron hits a heavy nucleus (U-235) and splits it into smaller nuclei.</li>
+            <li><strong>Output:</strong> Large energy release + more neutrons.</li>
+          </ul>
+
+          <span class="label">Nuclear Fusion</span>
+          <p>Fusion is the joining of light nuclei to form a heavier nucleus, releasing energy. Fusion powers the Sun and other stars. It requires extremely high temperature and pressure to overcome the repulsion between positively charged nuclei.</p>
+          
+          <div class="note">
+            <strong>Correction on Units.</strong> The PDF states <em>"MeV (10⁻¹⁰ eV)"</em>. This is a typo. The correct definition is <strong>MeV = \(10^6\) eV</strong> (Mega electron-volts). Also, 1 keV = \(10^3\) eV.
+          </div>
+
+          <span class="label">Fission vs. Fusion Comparison</span>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Feature</th><th>Fission</th><th>Fusion</th></tr></thead>
+              <tbody>
+                <tr><td>Process</td><td>Heavy nucleus splits</td><td>Light nuclei join</td></tr>
+                <tr><td>Example</td><td>Uranium-235 fission</td><td>Hydrogen isotopes combining in stars</td></tr>
+                <tr><td>Conditions</td><td>Can be controlled in a reactor</td><td>Requires extremely high temperature and pressure</td></tr>
+                <tr><td>Energy</td><td>Large energy release</td><td>Large energy release per mass of fuel</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </article>
+
+      <!-- ============ TOPIC 6 ============ -->
+      <article class="card" id="t6">
+        <button class="card-head" aria-expanded="true">
+          <span class="num">6</span>
+          <span class="title">Nuclear Reactors: PWR, BWR and FBR</span>
+          <span class="chev">▾</span>
+        </button>
+        <div class="card-body">
+          <p class="question">A nuclear reactor controls a fission chain reaction to produce heat. The heat is used to generate steam and drive a turbine-generator.</p>
+
+          <span class="label">PWR — Pressurized Water Reactor</span>
+          <div class="method">
+            <div class="method-head">
+              <span class="method-tag">Working Principle</span>
+              <span class="method-title">Separated Loops</span>
+            </div>
+            <ul class="msteps">
+              <li><span class="op">Primary Loop</span> <span class="why">Water in the primary loop is kept at high pressure (approx. 155 bar) so it does not boil inside the reactor core.</span></li>
+              <li><span class="op">Heat Transfer</span> <span class="why">Hot primary water transfers heat to a separate secondary loop in a steam generator.</span></li>
+              <li><span class="op">Secondary Loop</span> <span class="why">Steam in the secondary loop drives the turbine. The loops remain separate.</span></li>
+            </ul>
+            <div class="concl"><b>Diagram Flow:</b> Reactor Core → Steam Generator → Turbine + Power</div>
+          </div>
+
+          <span class="label">BWR — Boiling Water Reactor</span>
+          <div class="method">
+            <div class="method-head">
+              <span class="method-tag">Working Principle</span>
+              <span class="method-title">Direct Steam Cycle</span>
+            </div>
+            <ul class="msteps">
+              <li><span class="op">Core Boiling</span> <span class="why">Water boils directly in the reactor core (approx. 70 bar).</span></li>
+              <li><span class="op">Direct Drive</span> <span class="why">Steam from the core flows directly to the turbine; it is then condensed and returned.</span></li>
+            </ul>
+            <div class="concl"><b>Diagram Flow:</b> Reactor Core → Steam from Core → Turbine + Power</div>
+          </div>
+
+          <span class="label">FBR — Fast Breeder Reactor</span>
+          <p>FBR is an abbreviation for Fast Breeder Reactor. It uses fast neutrons and is designed to produce (breed) more fissile material than it consumes under suitable conditions. (The provided lecture summary named FBR but did not give detailed working parameters).</p>
+        </div>
+      </article>
+
+      <!-- ============ TOPIC 7 ============ -->
+      <article class="card" id="t7">
+        <button class="card-head" aria-expanded="true">
+          <span class="num">7</span>
+          <span class="title">Reactor Criticality and Neutron Control</span>
+          <span class="chev">▾</span>
+        </button>
+        <div class="card-body">
+          <p class="question">Criticality describes whether a fission chain reaction decreases, stays steady, or increases from one generation of neutrons to the next.</p>
+
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>State</th><th>Meaning</th></tr></thead>
+              <tbody>
+                <tr><td>Subcritical</td><td>The chain reaction decreases; the neutron population falls.</td></tr>
+                <tr><td>Critical</td><td>The chain reaction is self-sustaining at a steady rate.</td></tr>
+                <tr><td>Supercritical</td><td>The chain reaction increases; the neutron population rises.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <span class="label">Parts and Factors Affecting Reactor Operation</span>
+          <ul class="steps">
+            <li><strong>Control rods:</strong> Absorb neutrons to regulate or stop the chain reaction.</li>
+            <li><strong>Moderator:</strong> Slows fast neutrons in reactors designed to use thermal neutrons.</li>
+            <li><strong>Reflector:</strong> Sends some escaping neutrons back toward the core.</li>
+            <li><strong>Coolant:</strong> Removes heat from the reactor core.</li>
+            <li><strong>Coolant density and temperature:</strong> Can affect how neutrons are moderated or absorbed.</li>
+            <li><strong>Fuel composition and enrichment:</strong> Influence the number of neutrons available for further fission.</li>
+          </ul>
+
+          <div class="note">
+            <strong>Remember the key differences:</strong><br>
+            Control rods <strong>absorb</strong> neutrons.<br>
+            Moderators <strong>slow</strong> neutrons down.<br>
+            Coolant <strong>carries heat</strong> away.
+          </div>
+        </div>
+      </article>
+
+      <!-- ============ TOPIC 8 ============ -->
+      <article class="card" id="t8">
+        <button class="card-head" aria-expanded="true">
+          <span class="num">8</span>
+          <span class="title">Radioactive Waste and Disposal</span>
+          <span class="chev">▾</span>
+        </button>
+        <div class="card-body">
+          <p class="question">Radioactive waste contains radioactive materials that need controlled handling, shielding, treatment, storage, or disposal to protect people and the environment.</p>
+
+          <span class="label">Waste Categories</span>
+          <ul class="steps">
+            <li><strong>LLW — Low-Level Waste:</strong> Generally lower activity items such as contaminated clothing, tools, and filters.</li>
+            <li><strong>ILW — Intermediate-Level Waste:</strong> Waste needing more shielding or special management than low-level waste.</li>
+            <li><strong>HLW — High-Level Waste:</strong> Highly radioactive waste, often associated with spent nuclear fuel reprocessing or spent fuel management; produces significant heat.</li>
+            <li><strong>Transuranic Waste:</strong> Waste containing elements with atomic numbers greater than uranium (92).</li>
+          </ul>
+
+          <span class="label">Disposal Methods (As listed in the lecture)</span>
+          <ul class="steps">
+            <li>Sub-seabed disposal</li>
+            <li>Island disposal</li>
+            <li>Ice-sheet disposal</li>
+            <li>Space disposal</li>
+          </ul>
+
+          <div class="note">
+            <strong>Important Note:</strong> These are methods listed in the lecture material, not a statement that each is currently approved or used. Radioactive waste requires strict regulation; deep geological disposal is widely discussed for long-lived high-level waste.
+          </div>
+        </div>
+      </article>
+
+      <!-- ============ TOPIC 9 ============ -->
+      <article class="card" id="t9">
+        <button class="card-head" aria-expanded="true">
+          <span class="num">9</span>
+          <span class="title">Quick-Revision Tables and Formulas</span>
+          <span class="chev">▾</span>
+        </button>
+        <div class="card-body">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Topic</th><th>Remember</th></tr></thead>
+              <tbody>
+                <tr><td>Coal sequence</td><td>Peat → Lignite → Bituminous → Anthracite</td></tr>
+                <tr><td>Combustion</td><td>Fuel + oxygen → heat (and combustion products)</td></tr>
+                <tr><td>Energy conversion</td><td>Chemical → thermal → mechanical → electrical</td></tr>
+                <tr><td>Enthalpy</td><td>\(H = U + PV\)</td></tr>
+                <tr><td>Mass-energy</td><td>\(E = \Delta mc^2\)</td></tr>
+                <tr><td>Criticality</td><td>Subcritical: falls; Critical: steady; Supercritical: rises</td></tr>
+                <tr><td>Control rods</td><td>Absorb neutrons</td></tr>
+                <tr><td>Moderator</td><td>Slows neutrons</td></tr>
+                <tr><td>PWR</td><td>Separate primary and secondary loops; ~155 bar (approx.)</td></tr>
+                <tr><td>BWR</td><td>Water boils in core; steam directly drives turbine; ~70 bar (approx.)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </article>
+
+      <!-- ============ TOPIC 10 ============ -->
+      <article class="card" id="t10">
+        <button class="card-head" aria-expanded="true">
+          <span class="num">10</span>
+          <span class="title">Exam Question Bank</span>
+          <span class="chev">▾</span>
+        </button>
+        <div class="card-body">
+          <span class="label">A. Very Short Answers (1–2 marks)</span>
+          <ol class="steps" style="counter-reset: step; list-style: none;">
+            <li style="counter-increment: step; padding-left: 30px;">Define conventional energy sources.</li>
+            <li style="counter-increment: step; padding-left: 30px;">Name three fossil fuels.</li>
+            <li style="counter-increment: step; padding-left: 30px;">Write the coal rank sequence.</li>
+            <li style="counter-increment: step; padding-left: 30px;">What is combustion?</li>
+            <li style="counter-increment: step; padding-left: 30px;">What is the approximate value of 1 BTU in joules?</li>
+            <li style="counter-increment: step; padding-left: 30px;">Write the formula for enthalpy.</li>
+            <li style="counter-increment: step; padding-left: 30px;">Write Einstein's mass-energy equation.</li>
+            <li style="counter-increment: step; padding-left: 30px;">Define nuclear fission.</li>
+            <li style="counter-increment: step; padding-left: 30px;">Define nuclear fusion.</li>
+            <li style="counter-increment: step; padding-left: 30px;">What is binding energy?</li>
+            <li style="counter-increment: step; padding-left: 30px;">What is a moderator?</li>
+            <li style="counter-increment: step; padding-left: 30px;">What is the function of control rods?</li>
+            <li style="counter-increment: step; padding-left: 30px;">Define criticality.</li>
+            <li style="counter-increment: step; padding-left: 30px;">Expand PWR, BWR and FBR.</li>
+            <li style="counter-increment: step; padding-left: 30px;">Name the four radioactive-waste categories listed in these notes.</li>
+          </ol>
+
+          <span class="label" style="margin-top: 16px;">B. Short Answers (3–5 marks)</span>
+          <ol class="steps" style="counter-reset: step; list-style: none;">
+            <li style="counter-increment: step; padding-left: 30px;">Explain how coal, petroleum and natural gas are extracted.</li>
+            <li style="counter-increment: step; padding-left: 30px;">Explain the energy conversion steps in a thermal power plant.</li>
+            <li style="counter-increment: step; padding-left: 30px;">Compare the approximate energy content and efficiency of coal, oil and natural gas power plants.</li>
+            <li style="counter-increment: step; padding-left: 30px;">Explain four environmental impacts of fossil-fuel use.</li>
+            <li style="counter-increment: step; padding-left: 30px;">Describe methods used to reduce pollution from fossil-fuel power plants.</li>
+            <li style="counter-increment: step; padding-left: 30px;">Differentiate between nuclear fission and nuclear fusion.</li>
+            <li style="counter-increment: step; padding-left: 30px;">Explain the functions of control rods, moderator, reflector and coolant.</li>
+            <li style="counter-increment: step; padding-left: 30px;">Explain subcritical, critical and supercritical states.</li>
+            <li style="counter-increment: step; padding-left: 30px;">Classify radioactive waste and give one example or feature of each category.</li>
+          </ol>
+
+          <span class="label" style="margin-top: 16px;">C. Long Answers (5–8 marks)</span>
+          <ol class="steps" style="counter-reset: step; list-style: none;">
+            <li style="counter-increment: step; padding-left: 30px;">Explain conventional energy sources, their extraction, uses and limitations.</li>
+            <li style="counter-increment: step; padding-left: 30px;">Describe a thermal power plant with a neat labelled diagram and explain the energy conversion process.</li>
+            <li style="counter-increment: step; padding-left: 30px;">Discuss the environmental effects of fossil fuels and the measures used to control them.</li>
+            <li style="counter-increment: step; padding-left: 30px;">Explain nuclear binding energy, mass defect, fission and fusion with suitable examples.</li>
+            <li style="counter-increment: step; padding-left: 30px;">Explain the working of a PWR and a BWR with diagrams. Compare their main differences.</li>
+            <li style="counter-increment: step; padding-left: 30px;">Explain reactor criticality and the role of neutron-control components.</li>
+            <li style="counter-increment: step; padding-left: 30px;">Discuss radioactive-waste categories and the need for safe management and disposal.</li>
+          </ol>
+
+          <div class="note" style="margin-top: 20px;">
+            <strong>Last-Minute Study Tip:</strong> Practise the two reactor diagrams, memorize the formulas \(H = U + PV\) and \(E = \Delta mc^2\), and learn the difference between fission/fusion and PWR/BWR.
+          </div>
+        </div>
+      </article>
+
+    </section>
+
+    <footer>
+      Energy Physics — Unit 2 · Notes generated from provided PDF · Rendered with MathJax
+    </footer>
+  </main>
+</div>
+
+<button class="to-top" id="toTop" aria-label="Back to top">↑</button>
+
+<script>
+(function () {
+  'use strict';
+
+  var root = document.documentElement;
+  var themeBtn = document.getElementById('themeBtn');
+
+  function applyTheme(t) {
+    root.setAttribute('data-theme', t);
+    themeBtn.textContent = t === 'dark' ? '☀️' : '🌙';
+  }
+  var stored = null;
+  try { stored = localStorage.getItem('theme'); } catch (e) {}
+  if (stored === 'dark' || stored === 'light') {
+    applyTheme(stored);
+  } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+    applyTheme('dark');
+  } else {
+    applyTheme('light');
+  }
+
+  themeBtn.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+  });
+
+  var allCards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  document.getElementById('count').textContent = allCards.length;
+
+  var toc = document.getElementById('toc');
+  var groupEls = Array.prototype.slice.call(document.querySelectorAll('.group'));
+
+  groupEls.forEach(function (group) {
+    var heading = document.createElement('div');
+    heading.className = 'toc-group';
+    heading.textContent = group.getAttribute('data-group-name') || 'Section';
+    toc.appendChild(heading);
+
+    var cards = Array.prototype.slice.call(group.querySelectorAll('.card'));
+    cards.forEach(function (card) {
+      var link = document.createElement('a');
+      link.href = '#' + card.id;
+      link.className = 'toc-link';
+      link.dataset.target = card.id;
+
+      var numSpan = document.createElement('span');
+      numSpan.className = 'toc-num';
+      numSpan.textContent = card.querySelector('.num').textContent.trim();
+
+      var titleSpan = document.createElement('span');
+      titleSpan.innerHTML = card.querySelector('.title').innerHTML;
+
+      link.appendChild(numSpan);
+      link.appendChild(titleSpan);
+      toc.appendChild(link);
+    });
+  });
+
+  var tocLinks = Array.prototype.slice.call(document.querySelectorAll('.toc-link'));
+
+  Array.prototype.forEach.call(document.querySelectorAll('.card-head'), function (head) {
+    head.addEventListener('click', function () {
+      var card = head.closest('.card');
+      var collapsed = card.classList.toggle('collapsed');
+      head.setAttribute('aria-expanded', String(!collapsed));
+    });
+  });
+
+  var expandBtn = document.getElementById('expandBtn');
+  var allExpanded = true;
+
+  expandBtn.addEventListener('click', function () {
+    allExpanded = !allExpanded;
+    allCards.forEach(function (card) {
+      card.classList.toggle('collapsed', !allExpanded);
+      var head = card.querySelector('.card-head');
+      if (head) head.setAttribute('aria-expanded', String(allExpanded));
+    });
+    expandBtn.textContent = allExpanded ? '⤢' : '⤡';
+    expandBtn.title = allExpanded ? 'Collapse all' : 'Expand all';
+  });
+
+  var search = document.getElementById('search');
+  var noResults = document.getElementById('noResults');
+
+  function runSearch() {
+    var q = search.value.trim().toLowerCase();
+    var total = 0;
+
+    groupEls.forEach(function (group) {
+      var visible = 0;
+      Array.prototype.forEach.call(group.querySelectorAll('.card'), function (card) {
+        var titleEl = card.querySelector('.title');
+        var hay = ((titleEl ? titleEl.textContent : '') + ' ' + card.textContent).toLowerCase();
+        var match = !q || hay.indexOf(q) !== -1;
+        card.style.display = match ? '' : 'none';
+        if (match) visible++;
+      });
+      group.style.display = visible ? '' : 'none';
+      total += visible;
+    });
+
+    noResults.classList.toggle('show', total === 0);
+  }
+
+  search.addEventListener('input', runSearch);
+  search.addEventListener('search', runSearch);
+
+  document.addEventListener('keydown', function (e) {
+    var tag = (document.activeElement && document.activeElement.tagName) || '';
+    if (e.key === '/' && document.activeElement !== search && tag !== 'INPUT' && tag !== 'TEXTAREA') {
+      e.preventDefault();
+      search.focus();
+    }
+    if (e.key === 'Escape' && document.activeElement === search) {
+      search.value = '';
+      runSearch();
+      search.blur();
+    }
+  });
+
+  var progress = document.getElementById('progress');
+  var toTop = document.getElementById('toTop');
+
+  function onScroll() {
+    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.width = (h > 0 ? Math.min(100, (y / h) * 100) : 0) + '%';
+
+    toTop.classList.toggle('show', y > 500);
+
+    var offset = 130;
+    var current = null;
+    allCards.forEach(function (card) {
+      if (card.offsetParent === null) return;
+      var top = card.getBoundingClientRect().top;
+      if (top <= offset) current = card.id;
+    });
+
+    tocLinks.forEach(function (link) {
+      link.classList.toggle('active', link.dataset.target === current);
+    });
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  onScroll();
+
+  toTop.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  var menuBtn = document.getElementById('menuBtn');
+  var sidebar = document.getElementById('sidebar');
+  var backdrop = document.getElementById('backdrop');
+
+  function openMenu() {
+    sidebar.classList.add('open');
+    backdrop.classList.add('show');
+  }
+  function closeMenu() {
+    sidebar.classList.remove('open');
+    backdrop.classList.remove('show');
+  }
+
+  menuBtn.addEventListener('click', function () {
+    if (sidebar.classList.contains('open')) closeMenu(); else openMenu();
+  });
+  backdrop.addEventListener('click', closeMenu);
+  sidebar.addEventListener('click', function (e) {
+    if (e.target.closest('.toc-link')) closeMenu();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeMenu();
+  });
+  window.addEventListener('resize', function () {
+    if (window.innerWidth > 1080) closeMenu();
+  });
+
+  document.getElementById('printBtn').addEventListener('click', function () {
+    window.print();
+  });
+
+  allCards.forEach(function (card) {
+    var body = card.querySelector('.card-body');
+    if (!body) return;
+    var textQ = body.querySelector('.question');
+    if (textQ) {
+      textQ.style.fontWeight = '700';
+      return;
+    }
+    var firstBox = body.querySelector('.mathbox');
+    if (firstBox) firstBox.classList.add('qbox');
+  });
+
+})();
+</script>
+
+</body>
+</html>

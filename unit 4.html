@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Energy Physics — Unit 4: Wind and Hydropower</title>
+
+<!-- ===================== MathJax ===================== -->
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\(', '\\)']],
+    displayMath: [['\\[', '\\]']],
+    processEscapes: true,
+    tags: 'none'
+  },
+  svg: { fontCache: 'global' },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+  }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+<style>
+/* ===================== Theme tokens ===================== */
+:root{
+  --bg:#eef2f9;
+  --bg-grad-1:#e6ecff;
+  --bg-grad-2:#eef7ff;
+  --surface:#ffffff;
+  --surface-2:#f7f9fd;
+  --surface-3:#eef2fa;
+  --text:#0f172a;
+  --text-soft:#334155;
+  --muted:#64748b;
+  --border:#e2e8f0;
+  --border-strong:#cbd5e1;
+  --brand:#4f46e5;
+  --brand-2:#0ea5e9;
+  --brand-soft:#eef2ff;
+  --ok:#047857;
+  --ok-bg:#ecfdf5;
+  --ok-border:#a7f3d0;
+  --warn:#b45309;
+  --warn-bg:#fffbeb;
+  --warn-border:#fde68a;
+  --shadow-sm:0 1px 2px rgba(15,23,42,.06), 0 1px 3px rgba(15,23,42,.08);
+  --shadow:0 4px 16px rgba(15,23,42,.07), 0 12px 32px rgba(15,23,42,.06);
+  --shadow-lg:0 12px 40px rgba(15,23,42,.12);
+  --radius:16px;
+  --radius-sm:10px;
+  --math-bg:linear-gradient(180deg,#fbfcff 0%,#f2f6ff 100%);
+  --math-border:#dbe3f4;
+  --sidebar-w:302px;
+  --header-h:74px;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+}
+
+[data-theme="dark"]{
+  --bg:#080d1a;
+  --bg-grad-1:#0b1428;
+  --bg-grad-2:#0a1020;
+  --surface:#101a2e;
+  --surface-2:#0d1626;
+  --surface-3:#16223a;
+  --text:#e8eefb;
+  --text-soft:#c3cfe4;
+  --muted:#8fa2c0;
+  --border:#1e2b45;
+  --border-strong:#2a3a58;
+  --brand:#8b8bff;
+  --brand-2:#38bdf8;
+  --brand-soft:#1a2242;
+  --ok:#34d399;
+  --ok-bg:#08251c;
+  --ok-border:#115e46;
+  --warn:#fbbf24;
+  --warn-bg:#2a1f06;
+  --warn-border:#6b4a08;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.4);
+  --shadow:0 4px 16px rgba(0,0,0,.45), 0 12px 32px rgba(0,0,0,.35);
+  --shadow-lg:0 12px 40px rgba(0,0,0,.6);
+  --math-bg:linear-gradient(180deg,#111c31 0%,#0d1626 100%);
+  --math-border:#22314f;
+}
+
+/* ===================== Base ===================== */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + 18px)}
+body{
+  margin:0;
+  font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  background:
+    radial-gradient(1200px 600px at 12% -10%, var(--bg-grad-1), transparent 60%),
+    radial-gradient(1000px 600px at 95% 0%, var(--bg-grad-2), transparent 55%),
+    var(--bg);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  line-height:1.62;
+  transition:background .35s ease, color .35s ease;
+  min-height:100vh;
+}
+
+/* ===================== Top bar ===================== */
+.topbar{
+  position:sticky;top:0;z-index:60;
+  background:color-mix(in srgb, var(--surface) 82%, transparent);
+  backdrop-filter:saturate(180%) blur(14px);
+  -webkit-backdrop-filter:saturate(180%) blur(14px);
+  border-bottom:1px solid var(--border);
+}
+.progress{
+  position:absolute;left:0;top:0;height:3px;width:0%;
+  background:linear-gradient(90deg,var(--brand),var(--brand-2));
+  transition:width .1s linear;
+  border-radius:0 3px 3px 0;
+}
+.topbar-inner{
+  max-width:1560px;margin:0 auto;padding:10px 22px;
+  display:flex;align-items:center;gap:18px;min-height:var(--header-h);
+}
+.brand{display:flex;align-items:center;gap:13px;min-width:0}
+.logo{
+  width:42px;height:42px;border-radius:12px;flex:none;
+  display:grid;place-items:center;font-weight:800;font-size:19px;color:#fff;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));
+  box-shadow:0 6px 18px rgba(79,70,229,.35);
+  letter-spacing:-.5px;
+}
+.brand h1{
+  margin:0;font-size:16.5px;font-weight:700;letter-spacing:-.25px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.brand p{margin:0;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tools{display:flex;align-items:center;gap:9px;margin-left:auto}
+.search-wrap{position:relative;display:flex;align-items:center}
+.search-icon{position:absolute;left:11px;font-size:13px;opacity:.55;pointer-events:none}
+#search{
+  width:280px;padding:10px 12px 10px 34px;font-size:13.5px;
+  border-radius:11px;border:1px solid var(--border);
+  background:var(--surface-2);color:var(--text);
+  outline:none;transition:.2s;
+  font-family:inherit;
+}
+#search:focus{
+  border-color:var(--brand);
+  box-shadow:0 0 0 4px color-mix(in srgb,var(--brand) 16%, transparent);
+  background:var(--surface);
+}
+.icon-btn{
+  width:40px;height:40px;border-radius:11px;flex:none;cursor:pointer;
+  border:1px solid var(--border);background:var(--surface-2);color:var(--text);
+  font-size:16px;display:grid;place-items:center;transition:.18s;
+}
+.icon-btn:hover{border-color:var(--brand);color:var(--brand);transform:translateY(-1px);box-shadow:var(--shadow-sm)}
+.icon-btn:active{transform:translateY(0) scale(.96)}
+.menu-btn{display:none}
+
+/* ===================== Layout ===================== */
+.layout{
+  max-width:1560px;margin:0 auto;padding:26px 22px 110px;
+  display:grid;grid-template-columns:var(--sidebar-w) minmax(0,1fr);gap:30px;
+  align-items:start;
+}
+
+/* ===================== Sidebar ===================== */
+.sidebar{position:sticky;top:calc(var(--header-h) + 26px);max-height:calc(100vh - var(--header-h) - 46px)}
+.sidebar-inner{
+  max-height:inherit;overflow:auto;padding:16px 12px 16px 16px;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);box-shadow:var(--shadow-sm);
+  scrollbar-width:thin;
+}
+.sidebar-inner::-webkit-scrollbar{width:8px}
+.sidebar-inner::-webkit-scrollbar-thumb{background:var(--border-strong);border-radius:8px}
+.side-head{
+  display:flex;align-items:center;justify-content:space-between;
+  font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--muted);padding:2px 8px 12px;
+}
+.count{
+  background:var(--brand-soft);color:var(--brand);border-radius:99px;
+  padding:2px 9px;font-size:11px;letter-spacing:0;font-weight:800;
+}
+.toc-group{
+  font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--muted);padding:16px 8px 7px;margin-top:4px;
+  border-top:1px dashed var(--border);
+}
+.toc-group:first-child{border-top:0;margin-top:0;padding-top:4px}
+.toc-link{
+  display:flex;gap:10px;align-items:flex-start;
+  padding:7px 10px;border-radius:9px;text-decoration:none;
+  color:var(--text-soft);font-size:13px;line-height:1.4;
+  border-left:2.5px solid transparent;transition:.15s;
+}
+.toc-link:hover{background:var(--surface-3);color:var(--brand)}
+.toc-link.active{
+  background:var(--brand-soft);color:var(--brand);
+  border-left-color:var(--brand);font-weight:650;
+}
+.toc-num{
+  flex:none;min-width:20px;height:20px;border-radius:6px;
+  background:var(--surface-3);color:var(--muted);
+  font-size:10.5px;font-weight:800;display:grid;place-items:center;
+  font-family:var(--mono);margin-top:1px;
+}
+.toc-link.active .toc-num{background:var(--brand);color:#fff}
+
+/* ===================== Content ===================== */
+main{min-width:0}
+.hero{
+  background:linear-gradient(135deg,color-mix(in srgb,var(--brand) 92%, #000 8%), var(--brand-2));
+  color:#fff;border-radius:var(--radius);padding:26px 30px;margin-bottom:26px;
+  box-shadow:var(--shadow-lg);position:relative;overflow:hidden;
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px);
+  background-size:26px 26px;
+  mask-image:radial-gradient(circle at 80% 0%, #000, transparent 70%);
+  pointer-events:none;
+}
+.hero h2{margin:0 0 6px;font-size:22px;letter-spacing:-.4px;position:relative}
+.hero p{margin:0;font-size:13.5px;opacity:.9;position:relative;max-width:70ch}
+.hero .pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;position:relative}
+.pill{
+  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);
+  padding:4px 11px;border-radius:99px;font-size:11.5px;font-weight:600;
+  backdrop-filter:blur(4px);
+}
+
+.group{margin-bottom:34px}
+.group-title{
+  display:flex;align-items:center;gap:12px;
+  font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);margin:0 0 16px;padding-bottom:10px;
+  border-bottom:1px solid var(--border);
+}
+.group-title::before{
+  content:"";width:5px;height:20px;border-radius:3px;
+  background:linear-gradient(180deg,var(--brand),var(--brand-2));
+}
+
+/* ===================== Cards ===================== */
+.card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);margin-bottom:16px;
+  box-shadow:var(--shadow-sm);overflow:hidden;
+  transition:box-shadow .25s, border-color .25s, transform .25s;
+  scroll-margin-top:calc(var(--header-h) + 20px);
+}
+.card:hover{box-shadow:var(--shadow);border-color:var(--border-strong)}
+
+.card-head{
+  display:flex;align-items:center;gap:14px;width:100%;
+  padding:16px 20px;background:none;border:0;cursor:pointer;
+  font-family:inherit;color:inherit;text-align:left;transition:background .18s;
+}
+.card-head:hover{background:var(--surface-2)}
+.num{
+  flex:none;width:32px;height:32px;border-radius:10px;
+  display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));
+  color:#fff;font-weight:800;font-size:13.5px;font-family:var(--mono);
+  box-shadow:0 3px 10px color-mix(in srgb,var(--brand) 34%, transparent);
+}
+.title{font-weight:650;font-size:15px;letter-spacing:-.15px;flex:1;min-width:0}
+.chev{
+  flex:none;color:var(--muted);font-size:13px;transition:transform .28s ease;
+}
+.card.collapsed .chev{transform:rotate(-90deg)}
+
+.card-body{
+  padding:2px 22px 22px 22px;
+  border-top:1px solid var(--border);
+  animation:slideDown .3s ease;
+}
+@keyframes slideDown{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.card.collapsed .card-body{display:none}
+
+.label{
+  display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);
+  padding:14px 0 8px;
+}
+
+.question{
+  font-weight:700;
+  color:var(--text);
+  font-size:15px;
+  letter-spacing:-.1px;
+  margin:10px 0 4px;
+}
+
+/* ===================== Math boxes ===================== */
+.mathbox{
+  position:relative;
+  background:var(--math-bg);
+  border:1px solid var(--math-border);
+  border-radius:var(--radius-sm);
+  padding:16px 20px;
+  margin:12px 0 16px;
+  overflow-x:auto;
+  overflow-y:hidden;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6), 0 1px 2px rgba(15,23,42,.04);
+  transition:border-color .2s, box-shadow .2s;
+  text-align:center;
+  scrollbar-width:thin;
+}
+[data-theme="dark"] .mathbox{box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+.mathbox:hover{
+  border-color:color-mix(in srgb,var(--brand) 45%, var(--math-border));
+  box-shadow:0 6px 20px color-mix(in srgb,var(--brand) 14%, transparent);
+}
+.mathbox::-webkit-scrollbar{height:7px}
+.mathbox::-webkit-scrollbar-thumb{background:var(--border-strong);border-radius:8px}
+.mathbox mjx-container[jax="SVG"]{margin:0 !important}
+.mathbox mjx-container[jax="SVG"] > svg{max-width:100%;height:auto}
+
+/* ===================== Steps ===================== */
+.steps{list-style:none;margin:6px 0 16px;padding:0;counter-reset:step}
+.steps li{
+  position:relative;padding:9px 0 9px 40px;counter-increment:step;
+  font-size:14.3px;color:var(--text-soft);
+  border-bottom:1px dashed color-mix(in srgb,var(--border) 80%, transparent);
+}
+.steps li:last-child{border-bottom:0}
+.steps li::before{
+  content:counter(step);
+  position:absolute;left:0;top:10px;
+  width:24px;height:24px;border-radius:8px;
+  background:var(--brand-soft);color:var(--brand);
+  font-size:11.5px;font-weight:800;font-family:var(--mono);
+  display:grid;place-items:center;
+  border:1px solid color-mix(in srgb,var(--brand) 22%, transparent);
+}
+.steps li .mathbox{margin:10px 0 6px;text-align:left}
+
+/* ===================== Method panel ===================== */
+.method{
+  margin:18px 0 8px;
+  padding:14px 16px 10px;
+  border:1px solid color-mix(in srgb,var(--brand) 32%, var(--border));
+  border-radius:var(--radius-sm);
+  background:linear-gradient(180deg, color-mix(in srgb,var(--brand) 7%, var(--surface)) 0%, var(--surface) 100%);
+  break-inside:avoid;
+}
+.method-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.method-tag{
+  font-size:9.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+  color:#fff;background:linear-gradient(135deg,var(--brand),var(--brand-2));
+  padding:3px 9px;border-radius:6px;line-height:1.5;
+  box-shadow:0 3px 8px color-mix(in srgb,var(--brand) 28%, transparent);
+}
+.method-title{font-size:13px;font-weight:750;color:var(--brand);letter-spacing:-.1px}
+.method .lead{font-size:13.4px;color:var(--text-soft);margin:0 0 10px}
+.msteps{list-style:none;margin:0;padding:0;counter-reset:ms}
+.msteps>li{
+  position:relative;padding:9px 0 6px 34px;counter-increment:ms;
+  font-size:13.6px;color:var(--text-soft);
+  border-bottom:1px dashed color-mix(in srgb,var(--border) 85%, transparent);
+}
+.msteps>li:last-child{border-bottom:0}
+.msteps>li::before{
+  content:counter(ms);
+  position:absolute;left:0;top:11px;width:23px;height:23px;border-radius:7px;
+  background:var(--surface);color:var(--brand);
+  border:1px solid color-mix(in srgb,var(--brand) 30%, transparent);
+  font-family:var(--mono);font-size:11px;font-weight:800;display:grid;place-items:center;
+}
+.msteps .op{
+  display:inline-block;font-family:var(--mono);font-size:12px;font-weight:600;
+  background:var(--brand-soft);color:var(--brand);
+  border:1px solid color-mix(in srgb,var(--brand) 26%, transparent);
+  padding:2px 9px;border-radius:6px;margin-bottom:2px;
+}
+.msteps .why{display:block;font-size:12.8px;color:var(--muted);margin:2px 0 0}
+.msteps .mathbox{margin:8px 0 6px;padding:10px 12px;text-align:left}
+.msteps .mathbox:hover{box-shadow:none}
+.method .concl{
+  font-size:13.2px;color:var(--text-soft);margin:8px 0 8px;
+  padding:8px 12px;border-radius:8px;background:var(--surface-3);
+}
+.method .concl b{color:var(--brand)}
+
+/* ===================== Answer / Note ===================== */
+.answer{
+  border:1px solid var(--ok-border);
+  background:var(--ok-bg);
+  border-radius:var(--radius-sm);
+  padding:14px 18px;margin:16px 0 4px;
+  border-left:4px solid var(--ok);
+}
+.answer-tag{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:10.5px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--ok);margin-bottom:6px;
+}
+.answer-tag::before{content:"✓";font-size:12px}
+.answer .mathbox{
+  background:transparent;border:0;box-shadow:none;padding:6px 0;margin:0;
+  text-align:left;
+}
+.answer .mathbox:hover{box-shadow:none;border:0}
+.answer p{margin:4px 0;font-size:14.3px;color:var(--text-soft)}
+
+.note{
+  border:1px solid var(--warn-border);
+  background:var(--warn-bg);
+  border-left:4px solid var(--warn);
+  border-radius:var(--radius-sm);
+  padding:12px 16px;margin:14px 0;font-size:13.8px;color:var(--text-soft);
+}
+.note strong{color:var(--warn)}
+
+/* ===================== Table ===================== */
+.table-wrap { overflow-x: auto; margin: 14px 0; border-radius: var(--radius-sm); border: 1px solid var(--border); }
+table { width: 100%; border-collapse: collapse; font-size: 14px; text-align: left; }
+th { background: var(--surface-3); padding: 12px 14px; font-weight: 700; color: var(--text); border-bottom: 2px solid var(--border); }
+td { padding: 12px 14px; border-bottom: 1px solid var(--border); color: var(--text-soft); }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: var(--surface-2); }
+
+/* ===================== Footer / misc ===================== */
+.to-top{
+  position:fixed;right:26px;bottom:26px;width:48px;height:48px;
+  border-radius:14px;border:1px solid var(--border);
+  background:var(--surface);color:var(--brand);font-size:19px;cursor:pointer;
+  display:grid;place-items:center;box-shadow:var(--shadow);
+  opacity:0;pointer-events:none;transform:translateY(14px);transition:.3s;z-index:55;
+}
+.to-top.show{opacity:1;pointer-events:auto;transform:none}
+.to-top:hover{background:var(--brand);color:#fff;border-color:var(--brand)}
+
+footer{
+  max-width:1560px;margin:0 auto;padding:0 22px 60px;
+  color:var(--muted);font-size:12.5px;text-align:center;
+}
+
+/* ===================== Mobile ===================== */
+@media (max-width:1080px){
+  .layout{grid-template-columns:1fr;padding:20px 16px 100px}
+  .sidebar{
+    position:fixed;top:0;left:0;bottom:0;width:min(320px,86vw);max-height:none;
+    z-index:70;transform:translateX(-104%);transition:transform .3s cubic-bezier(.4,0,.2,1);
+    padding:14px;
+  }
+  .sidebar.open{transform:none}
+  .sidebar-inner{max-height:100%;box-shadow:var(--shadow-lg)}
+  .menu-btn{display:grid}
+  .backdrop{
+    position:fixed;inset:0;background:rgba(2,6,23,.5);z-index:65;
+    opacity:0;pointer-events:none;transition:.3s;backdrop-filter:blur(2px);
+  }
+  .backdrop.show{opacity:1;pointer-events:auto}
+  .brand h1{font-size:14.5px}
+  .brand p{display:none}
+  #search{width:150px}
+  .topbar-inner{padding:9px 14px;gap:10px}
+}
+@media (max-width:720px){
+  .search-wrap{display:none}
+  .card-head{padding:14px 15px;gap:11px}
+  .card-body{padding:2px 15px 18px}
+  .hero{padding:20px 18px}
+  .hero h2{font-size:18px}
+  .mathbox{padding:12px 12px;font-size:92%}
+  .method{padding:12px 12px 8px}
+  .msteps>li{padding-left:30px}
+  .to-top{right:16px;bottom:16px;width:44px;height:44px}
+}
+@media print{
+  .topbar,.sidebar,.to-top,.backdrop,.tools,.chev{display:none !important}
+  body{background:#fff;color:#000}
+  .layout{display:block;padding:0;max-width:none}
+  .card{break-inside:avoid;box-shadow:none;border:1px solid #ccc;margin-bottom:10px}
+  .card.collapsed .card-body{display:block !important}
+  .hero{background:#fff;color:#000;border:1px solid #ccc;box-shadow:none}
+  .hero::after{display:none}
+  .mathbox{background:#fff;border:1px solid #ddd}
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <div class="progress" id="progress"></div>
+  <div class="topbar-inner">
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open contents">☰</button>
+    <div class="brand">
+      <div class="logo">🌬️</div>
+      <div>
+        <h1>Energy Physics — Unit 4</h1>
+        <p>Wind and Hydropower · Complete Notes</p>
+      </div>
+    </div>
+    <div class="tools">
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input id="search" type="search" placeholder="Search notes…  ( / )" autocomplete="off" spellcheck="false">
+      </div>
+      <button class="icon-btn" id="themeBtn" title="Toggle dark / light" aria-label="Toggle theme">🌙</button>
+      <button class="icon-btn" id="expandBtn" title="Collapse all" aria-label="Expand or collapse all">⤢</button>
+      <button class="icon-btn" id="printBtn" title="Print / save as PDF" aria-label="Print">🖨</button>
+    </div>
+  </div>
+</header>
+
+<div class="backdrop" id="backdrop"></div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-inner">
+      <div class="side-head">
+        <span>Contents</span>
+        <span class="count" id="count">7</span>
+      </div>
+      <nav id="toc"></nav>
+    </div>
+  </aside>
+
+  <main id="main">
+    <section class="hero">
+      <h2>Unit 4: Wind and Hydropower</h2>
+      <p>Comprehensive notes on wind kinetic energy, Betz's limit, turbine design and operation, hydropower physics, impulse vs. reaction turbines, and case studies of Indian hydropower projects.</p>
+      <div class="pills">
+        <span class="pill">Based on provided PDF</span>
+        <span class="pill">Formulas included</span>
+        <span class="pill">Case Studies</span>
+      </div>
+    </section>
+
+    <div class="no-results" id="noResults">No notes match your search.</div>
+
+    <section class="group" data-group-name="Unit 4 Notes">
+
+      <!-- ============ TOPIC 1 ============ -->
+      <article class="card" id="t1">
+        <button class="card-head" aria-expanded="true">
+          <span class="num">1</span>
+          <span class="title">Kinetic Energy of Wind &amp; Power Available</span>
+          <span class="chev">▾</span>
+        </button>
+        <div class="card-body">
+          <p class="question">Wind energy originates from the movement of air caused by pressure differences in the atmosphere (mainly due to solar heating).</p>
+
+          <span class="label">Kinetic Energy per Unit Mass</span>
+          <div class="mathbox">
+            \[ E_k = \frac{1}{2}mv^2 \]
+          </div>
+          <p>Where \(v\) = wind speed.</p>
+
+          <span class="label">Power Available in the Wind</span>
+          <p>For a volume of air of density \(\rho\) moving through a cross-sectional area \(A\) per unit time, the power available is:</p>
+          <div class="mathbox">
+            \[ P_{\text{wind}} = \frac{1}{2}\rho A v^3 \]
+          </div>
+          <ul class="steps">
+            <li><strong>\(\rho\)</strong> = air density (\(\approx 1.225 \text{ kg/m}^3\) at sea level)</li>
+            <li><strong>\(A\)</strong> = swept area of the wind turbine blades</li>
+            <li><strong>\(v\)</strong> = wind speed</li>
+          </ul>
+
+          <div class="note">
+            <strong>Key Takeaway:</strong> The power in wind is proportional to the <strong>cube</strong> of wind speed. Small increases in wind speed result in large increases in available power.
+          </div>
+        </div>
+      </article>
+
+      <!-- ============ TOPIC 2 ============ -->
+      <article class="card" id="t2">
+        <button class="card-head" aria-expanded="true">
+          <span class="num">2</span>
+          <span class="title">Betz's Limit (Power Coefficient Limit)</span>
+          <span class="chev">▾</span>
+        </button>
+        <div class="card-body">
+          <p class="question">Not all kinetic energy of wind can be extracted, because if all energy were removed, air would stop moving behind the turbine, preventing new wind from flowing in.</p>
+
+          <p><strong>Albert Betz (1919)</strong> derived that the maximum fraction of wind power that can be extracted by an ideal turbine is <strong>59.3%</strong>.</p>
+
+          <span class="label">Maximum Power Coefficient</span>
+          <div class="mathbox">
+            \[ C_{p,max} = \frac{16}{27} \approx 0.593 \]
+          </div>
+
+          <span class="label">Maximum Extractable Power</span>
+          <div class="mathbox">
+            \[ P_{max} = \frac{16}{27} \cdot \frac{1}{2}\rho A v^3 \]
+          </div>
+
+          <p>In practice, modern wind turbines achieve about <strong>40–50% efficiency</strong>, which is quite close to the theoretical limit.</p>
+        </div>
+      </article>
+
+      <!-- ============ TOPIC 3 ============ -->
+      <article class="card" id="t3">
+        <button class="card-head" aria-expanded="true">
+          <span class="num">3</span>
+          <span class="title">Design &amp; Working of a Wind Turbine</span>
+          <span class="chev">▾</span>
+        </button>
+        <div class="card-body">
+          <span class="label">(a) Main Components</span>
+          <ul class="steps">
+            <li><strong>Rotor Blades:</strong> Usually 2–3 long blades shaped like airplane wings (airfoils) to capture wind energy.</li>
+            <li><strong>Hub:</strong> Connects blades to the main shaft.</li>
+            <li><strong>Nacelle:</strong> Housing on top of the tower that contains:
+              <ul>
+                <li>Main shaft (connected to rotor)</li>
+                <li>Gearbox (increases rotational speed)</li>
+                <li>Generator (converts mechanical energy to electrical)</li>
+                <li>Brake system (safety control)</li>
+              </ul>
+            </li>
+            <li><strong>Yaw Mechanism:</strong> Rotates turbine to face the wind direction.</li>
+            <li><strong>Tower:</strong> Elevates the turbine to stronger, more consistent winds.</li>
+            <li><strong>Control System:</strong> Monitors wind speed, pitch angle, and system performance.</li>
+          </ul>
+
+          <div class="method">
+            <div class="method-head">
+              <span class="method-tag">Working Principle</span>
+              <span class="method-title">How a Wind Turbine Operates</span>
+            </div>
+            <p class="lead">Wind turbines operate based on aerodynamic lift and drag (similar to airplane wings).</p>
+            <ol class="msteps">
+              <li><span class="op">Lift &amp; Drag</span> <span class="why">Wind blows across rotor blades, creating a pressure difference due to the airfoil shape; blades rotate.</span></li>
+              <li><span class="op">Rotor Rotation</span> <span class="why">Spins the low-speed shaft inside the nacelle.</span></li>
+              <li><span class="op">Gearbox</span> <span class="why">Increases rotation speed (e.g., from ~20 rpm to ~1,500 rpm).</span></li>
+              <li><span class="op">Generator</span> <span class="why">High-speed shaft drives the generator, producing electricity.</span></li>
+              <li><span class="op">Grid Connection</span> <span class="why">Power electronics &amp; transformer regulate and transmit electricity to the grid.</span></li>
+            </ol>
+          </div>
+
+          <span class="label">Turbine Power Formula</span>
+          <div class="mathbox">
+            \[ P_{\text{turbine}} = C_p \cdot \frac{1}{2} \rho A v^3 \]
+          </div>
+          <p>Where \(C_p\) = power coefficient (≤ 0.593, due to Betz's limit).</p>
+        </div>
+      </article>
+
+      <!-- ============ TOPIC 4 ============ -->
+      <article class="card" id="t4">
+        <button class="card-head" aria-expanded="true">
+          <span class="num">4</span>
+          <span class="title">Efficiency &amp; Speed Limits of Wind Turbines</span>
+          <span class="chev">▾</span>
+        </button>
+        <div class="card-body">
+          <span class="label">Efficiency Limits</span>
+          <ul class="steps">
+            <li><strong>Theoretical max efficiency (Betz's limit):</strong> 59.3%</li>
+            <li><strong>Aerodynamic efficiency (practical):</strong> 40–50%</li>
+            <li><strong>Overall system efficiency</strong> (including gearbox, generator, electronics): ~30–45%</li>
+          </ul>
+
+          <span class="label">Factors Affecting Efficiency</span>
+          <ul class="steps">
+            <li>Wind speed (power \(\propto v^3\))</li>
+            <li>Blade design (airfoil shape, pitch control)</li>
+          </ul>
+
+          <span class="label">Critical Wind Speeds</span>
+          <ul class="steps">
+            <li><strong>Cut-in speed:</strong> Minimum wind speed (~3–4 m/s) to start generating power.</li>
+            <li><strong>Rated speed:</strong> Wind speed at which maximum output is reached (~12–15 m/s).</li>
+            <li><strong>Cut-out speed:</strong> Maximum wind speed (~25 m/s) where turbine shuts down for safety.</li>
+          </ul>
+
+          <div class="note">
+            <strong>Types of Wind Turbines (HAWT &amp; VAWT):</strong><br>
+            The slide deck shows diagrams of <strong>HAWT</strong> (Horizontal Axis Wind Turbine) — like the modern 3-blade design — and <strong>VAWT</strong> (Vertical Axis Wind Turbine) — including the Savonius (drag-based) and Giromill/Darrieus (lift-based) designs.
+          </div>
+        </div>
+      </article>
+
+      <!-- ============ TOPIC 5 ============ -->
+      <article class="card" id="t5">
+        <button class="card-head" aria-expanded="true">
+          <span class="num">5</span>
+          <span class="title">Hydropower: Energy &amp; Turbine Types</span>
+          <span class="chev">▾</span>
+        </button>
+        <div class="card-body">
+          <span class="label">1. Potential and Kinetic Energy of Water</span>
+          <ul class="steps">
+            <li>
+              <strong>Potential Energy (PE):</strong> Water stored at a height in a reservoir or dam possesses gravitational potential energy.
+              <div class="mathbox">
+                \[ PE = mgh \]
+              </div>
+              <p>where \(m\) = mass of water, \(g\) = acceleration due to gravity, \(h\) = height of water level.</p>
+            </li>
+            <li>
+              <strong>Kinetic Energy (KE):</strong> When water is released, it flows downwards, converting potential energy into kinetic energy.
+              <div class="mathbox">
+                \[ KE = \frac{1}{2}mv^2 \]
+              </div>
+              <p>where \(v\) = velocity of water.</p>
+            </li>
+          </ul>
+          <p>Thus, hydropower relies on the conversion of <strong>potential energy → kinetic energy → mechanical energy → electrical energy</strong>.</p>
+
+          <span class="label">2. Impulse Turbines</span>
+          <ul class="steps">
+            <li>A high-velocity jet of steam or water is directed at the turbine blades (e.g., Pelton wheel).</li>
+            <li>The kinetic energy of the fluid jet strikes the blades, causing them to rotate and thereby producing mechanical energy.</li>
+            <li>In an impulse turbine, the <strong>pressure</strong> of the working fluid remains <strong>constant</strong> and only its <strong>velocity</strong> changes.</li>
+            <li>Working principle is based on <strong>Newton's Second Law of Motion</strong>: "The rate of change of momentum of a fluid is directly proportional to the force applied."</li>
+          </ul>
+
+          <span class="label">3. Reaction Turbines</span>
+          <ul class="steps">
+            <li>Water pressure decreases as it passes through the turbine (e.g., Francis, Kaplan turbines).</li>
+            <li>The turbine uses both pressure and kinetic energy to generate rotation.</li>
+            <li>Usually fully submerged in water.</li>
+          </ul>
+
+          <span class="label">4. Hydropower Output Formula</span>
+          <div class="mathbox">
+            \[ P = \eta \rho g Q H \]
+          </div>
+          <ul class="steps">
+            <li><strong>\(\eta\)</strong> = efficiency of turbine-generator system (typically 85–95%)</li>
+            <li><strong>\(\rho\)</strong> = density of water (1000 kg/m³)</li>
+            <li><strong>\(Q\)</strong> = volumetric flow rate of water (m³/s)</li>
+            <li><strong>\(H\)</strong> = effective head (m) — the net vertical height of water available to produce power at the turbine.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- ============ TOPIC 6 ============ -->
+      <article class="card" id="t6">
+        <button class="card-head" aria-expanded="true">
+          <span class="num">6</span>
+          <span class="title">Small-scale vs. Large-scale Hydro Projects</span>
+          <span class="chev">▾</span>
+        </button>
+        <div class="card-body">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Feature</th>
+                  <th>Small-scale Hydro</th>
+                  <th>Large-scale Hydro</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Capacity</strong></td>
+                  <td>Up to 10–25 MW</td>
+                  <td>25 MW to several 1000 MW</td>
+                </tr>
+                <tr>
+                  <td><strong>Purpose</strong></td>
+                  <td>Local/rural supply, small industries, irrigation pumping</td>
+                  <td>National grid supply, flood control, irrigation, water supply, navigation</td>
+                </tr>
+                <tr>
+                  <td><strong>Plant Type</strong></td>
+                  <td>Often run-of-river (no large dam, minimal reservoir)</td>
+                  <td>Usually storage-based with large dams and reservoirs</td>
+                </tr>
+                <tr>
+                  <td><strong>Construction</strong></td>
+                  <td>Simple, low cost, faster to build</td>
+                  <td>High capital cost, long construction period, large infrastructure</td>
+                </tr>
+                <tr>
+                  <td><strong>Environmental Impact</strong></td>
+                  <td>Much less (little displacement, less flooding)</td>
+                  <td>Significant – displacement of people, submergence of forests/agriculture, ecological changes</td>
+                </tr>
+                <tr>
+                  <td><strong>Examples</strong></td>
+                  <td>Micro-hydro (< 100 kW), Mini-hydro (100 kW – 1 MW), Small-hydro (1 – 10 MW)</td>
+                  <td>Three Gorges Dam (China) – 22,500 MW; Bhakra Nangal Dam (India) – ~1325 MW; Itaipu Dam (Brazil/Paraguay) – 14,000 MW</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </article>
+
+      <!-- ============ TOPIC 7 ============ -->
+      <article class="card" id="t7">
+        <button class="card-head" aria-expanded="true">
+          <span class="num">7</span>
+          <span class="title">Case Studies: Indian Hydropower Projects</span>
+          <span class="chev">▾</span>
+        </button>
+        <div class="card-body">
+          <span class="label">Case Study 1: Darjeeling-Rangit Valley Small Hydropower Project (West Bengal)</span>
+          <ul class="steps">
+            <li><strong>Location:</strong> Darjeeling District, West Bengal</li>
+            <li><strong>Type:</strong> Small hydropower (run-of-river scheme)</li>
+            <li><strong>Installed Capacity:</strong> ~5 MW</li>
+            <li><strong>River:</strong> Rangit (a tributary of the Teesta)</li>
+            <li><strong>Commissioned:</strong> Early 2000s</li>
+            <li><strong>Developer:</strong> West Bengal Renewable Energy Development Agency (WBREDA)</li>
+            <li><strong>Design:</strong> Run-of-river type (no large dam, minimal storage)</li>
+            <li><strong>Turbine:</strong> Francis turbines, suitable for medium head (~50–100 m)</li>
+            <li><strong>Purpose:</strong> To supply electricity to remote villages in the Darjeeling hills</li>
+            <li><strong>Grid Connection:</strong> Connected to the state grid but primarily aimed at stabilizing local rural electrification</li>
+          </ul>
+          <span class="label">Benefits Realized</span>
+          <ul class="steps">
+            <li>Provided reliable electricity to tea gardens, schools, and households in the hilly region.</li>
+            <li>Promoted local employment during construction and maintenance.</li>
+            <li>Reduced diesel consumption and associated costs.</li>
+            <li>Helped preserve the fragile Himalayan environment by avoiding large reservoirs and submergence.</li>
+            <li>Minimal ecological disturbance since no large-scale deforestation or resettlement was required.</li>
+            <li>Maintained river ecology due to run-of-river design.</li>
+            <li>Low carbon footprint.</li>
+          </ul>
+
+          <span class="label">Case Study 2: Tehri Hydropower Project (Uttarakhand)</span>
+          <ul class="steps">
+            <li><strong>Location:</strong> Tehri Garhwal District, Uttarakhand</li>
+            <li><strong>River:</strong> Bhagirathi (a major tributary of the Ganga)</li>
+            <li><strong>Installed Capacity:</strong> 2400 MW (Tehri Stage-I: 1000 MW; Koteshwar: 400 MW; Tehri Pumped Storage: 1000 MW)</li>
+            <li><strong>Dam Type:</strong> Rock-fill embankment dam</li>
+            <li><strong>Height:</strong> 260.5 m (one of the highest in Asia)</li>
+            <li><strong>Commissioned:</strong> Stage-I in 2006; further expansions ongoing</li>
+            <li><strong>Developer:</strong> Tehri Hydro Development Corporation (THDC India Ltd.)</li>
+            <li><strong>Multi-purpose:</strong> Power generation, irrigation (~270,000 hectares), and drinking water supply (to Delhi, UP, Uttarakhand)</li>
+            <li><strong>Design:</strong> High dam with large reservoir storage (~3,540 million cubic meters)</li>
+            <li><strong>Technology:</strong> Francis turbines with high head suitability</li>
+            <li><strong>Grid Contribution:</strong> Supplies to the Northern Grid of India</li>
+          </ul>
+
+          <span class="label">Challenges &amp; Concerns (Tehri)</span>
+          <ul class="steps">
+            <li><strong>Displacement:</strong> Submergence of 100+ villages, including parts of old Tehri town; thousands resettled.</li>
+            <li><strong>Ecological Concerns:</strong> Loss of forests and biodiversity in the Himalayan region.</li>
+            <li><strong>Seismic Safety Concerns:</strong> Located in a seismically active zone.</li>
+            <li><strong>Cultural Impact:</strong> Submergence of heritage sites, opposition by local communities and activists.</li>
+          </ul>
+
+          <div class="note">
+            <strong>Comparative Summary:</strong> Darjeeling-Rangit shows the benefits of small-scale, run-of-river projects (low impact, local benefits). Tehri highlights the scale and challenges of large-scale storage dams (huge power, but significant displacement and ecological costs).
+          </div>
+        </div>
+      </article>
+
+    </section>
+
+    <footer>
+      Energy Physics — Unit 4 · Notes generated from provided PDF · Rendered with MathJax
+    </footer>
+  </main>
+</div>
+
+<button class="to-top" id="toTop" aria-label="Back to top">↑</button>
+
+<script>
+(function () {
+  'use strict';
+
+  var root = document.documentElement;
+  var themeBtn = document.getElementById('themeBtn');
+
+  function applyTheme(t) {
+    root.setAttribute('data-theme', t);
+    themeBtn.textContent = t === 'dark' ? '☀️' : '🌙';
+  }
+  var stored = null;
+  try { stored = localStorage.getItem('theme'); } catch (e) {}
+  if (stored === 'dark' || stored === 'light') {
+    applyTheme(stored);
+  } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+    applyTheme('dark');
+  } else {
+    applyTheme('light');
+  }
+
+  themeBtn.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+  });
+
+  var allCards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  document.getElementById('count').textContent = allCards.length;
+
+  var toc = document.getElementById('toc');
+  var groupEls = Array.prototype.slice.call(document.querySelectorAll('.group'));
+
+  groupEls.forEach(function (group) {
+    var heading = document.createElement('div');
+    heading.className = 'toc-group';
+    heading.textContent = group.getAttribute('data-group-name') || 'Section';
+    toc.appendChild(heading);
+
+    var cards = Array.prototype.slice.call(group.querySelectorAll('.card'));
+    cards.forEach(function (card) {
+      var link = document.createElement('a');
+      link.href = '#' + card.id;
+      link.className = 'toc-link';
+      link.dataset.target = card.id;
+
+      var numSpan = document.createElement('span');
+      numSpan.className = 'toc-num';
+      numSpan.textContent = card.querySelector('.num').textContent.trim();
+
+      var titleSpan = document.createElement('span');
+      titleSpan.innerHTML = card.querySelector('.title').innerHTML;
+
+      link.appendChild(numSpan);
+      link.appendChild(titleSpan);
+      toc.appendChild(link);
+    });
+  });
+
+  var tocLinks = Array.prototype.slice.call(document.querySelectorAll('.toc-link'));
+
+  Array.prototype.forEach.call(document.querySelectorAll('.card-head'), function (head) {
+    head.addEventListener('click', function () {
+      var card = head.closest('.card');
+      var collapsed = card.classList.toggle('collapsed');
+      head.setAttribute('aria-expanded', String(!collapsed));
+    });
+  });
+
+  var expandBtn = document.getElementById('expandBtn');
+  var allExpanded = true;
+
+  expandBtn.addEventListener('click', function () {
+    allExpanded = !allExpanded;
+    allCards.forEach(function (card) {
+      card.classList.toggle('collapsed', !allExpanded);
+      var head = card.querySelector('.card-head');
+      if (head) head.setAttribute('aria-expanded', String(allExpanded));
+    });
+    expandBtn.textContent = allExpanded ? '⤢' : '⤡';
+    expandBtn.title = allExpanded ? 'Collapse all' : 'Expand all';
+  });
+
+  var search = document.getElementById('search');
+  var noResults = document.getElementById('noResults');
+
+  function runSearch() {
+    var q = search.value.trim().toLowerCase();
+    var total = 0;
+
+    groupEls.forEach(function (group) {
+      var visible = 0;
+      Array.prototype.forEach.call(group.querySelectorAll('.card'), function (card) {
+        var titleEl = card.querySelector('.title');
+        var hay = ((titleEl ? titleEl.textContent : '') + ' ' + card.textContent).toLowerCase();
+        var match = !q || hay.indexOf(q) !== -1;
+        card.style.display = match ? '' : 'none';
+        if (match) visible++;
+      });
+      group.style.display = visible ? '' : 'none';
+      total += visible;
+    });
+
+    noResults.classList.toggle('show', total === 0);
+  }
+
+  search.addEventListener('input', runSearch);
+  search.addEventListener('search', runSearch);
+
+  document.addEventListener('keydown', function (e) {
+    var tag = (document.activeElement && document.activeElement.tagName) || '';
+    if (e.key === '/' && document.activeElement !== search && tag !== 'INPUT' && tag !== 'TEXTAREA') {
+      e.preventDefault();
+      search.focus();
+    }
+    if (e.key === 'Escape' && document.activeElement === search) {
+      search.value = '';
+      runSearch();
+      search.blur();
+    }
+  });
+
+  var progress = document.getElementById('progress');
+  var toTop = document.getElementById('toTop');
+
+  function onScroll() {
+    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.width = (h > 0 ? Math.min(100, (y / h) * 100) : 0) + '%';
+
+    toTop.classList.toggle('show', y > 500);
+
+    var offset = 130;
+    var current = null;
+    allCards.forEach(function (card) {
+      if (card.offsetParent === null) return;
+      var top = card.getBoundingClientRect().top;
+      if (top <= offset) current = card.id;
+    });
+
+    tocLinks.forEach(function (link) {
+      link.classList.toggle('active', link.dataset.target === current);
+    });
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  onScroll();
+
+  toTop.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  var menuBtn = document.getElementById('menuBtn');
+  var sidebar = document.getElementById('sidebar');
+  var backdrop = document.getElementById('backdrop');
+
+  function openMenu() {
+    sidebar.classList.add('open');
+    backdrop.classList.add('show');
+  }
+  function closeMenu() {
+    sidebar.classList.remove('open');
+    backdrop.classList.remove('show');
+  }
+
+  menuBtn.addEventListener('click', function () {
+    if (sidebar.classList.contains('open')) closeMenu(); else openMenu();
+  });
+  backdrop.addEventListener('click', closeMenu);
+  sidebar.addEventListener('click', function (e) {
+    if (e.target.closest('.toc-link')) closeMenu();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeMenu();
+  });
+  window.addEventListener('resize', function () {
+    if (window.innerWidth > 1080) closeMenu();
+  });
+
+  document.getElementById('printBtn').addEventListener('click', function () {
+    window.print();
+  });
+
+  allCards.forEach(function (card) {
+    var body = card.querySelector('.card-body');
+    if (!body) return;
+    var textQ = body.querySelector('.question');
+    if (textQ) {
+      textQ.style.fontWeight = '700';
+      return;
+    }
+    var firstBox = body.querySelector('.mathbox');
+    if (firstBox) firstBox.classList.add('qbox');
+  });
+
+})();
+</script>
+
+</body>
+</html>
